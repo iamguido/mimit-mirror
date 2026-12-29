@@ -1,0 +1,1637 @@
+{
+  "quarter": 1,
+  "year": 2026,
+  "checked_at": "2026-12-29T10:01:12Z",
+  "urls": [
+    "https://opendatacarburanti.mise.gov.it/categorized/prezzo_alle_8/2026/2026_1_tr.tar.gz",
+    "https://opendatacarburanti.mise.gov.it/categorized/anagrafica_impianti_attivi/2026/2026_1_tr.tar.gz"
+  ],
+  "expected_days": 90,
+  "result": "complete",
+  "imported_days": 90,
+  "imported": [
+    {
+      "date": "2026-01-01",
+      "revision": "758febb55eee9969b86fe43730146284627e16ce79c8904f875a52ed283c0e79",
+      "rows": {
+        "prezzo_alle_8.csv": 92836,
+        "anagrafica_impianti_attivi.csv": 24592
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "revision": "3916813d22c85042f0ee27e5654e2f10fab3d9300d06264053f9260323fb8e25",
+      "rows": {
+        "prezzo_alle_8.csv": 92851,
+        "anagrafica_impianti_attivi.csv": 24591
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-03",
+      "revision": "7e0355508873d4f2e673fc03e5e5695a838f9caae62fbc1b095ee4c1afcd9736",
+      "rows": {
+        "prezzo_alle_8.csv": 92880,
+        "anagrafica_impianti_attivi.csv": 24589
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-04",
+      "revision": "66aa1f2aeccc3460b153186f9bd2305cbc48c1ea4e153ccbec7439f5e977a0d8",
+      "rows": {
+        "prezzo_alle_8.csv": 92883,
+        "anagrafica_impianti_attivi.csv": 24588
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "revision": "a9949d8559f9b01f3062e9b176258b664cf34f00785e344f6d67d58aa637d6de",
+      "rows": {
+        "prezzo_alle_8.csv": 92861,
+        "anagrafica_impianti_attivi.csv": 24588
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "revision": "81dc96da629d7e5945ab79244126890566ca79e6db2e4bab84b6a63b545a95fe",
+      "rows": {
+        "prezzo_alle_8.csv": 92838,
+        "anagrafica_impianti_attivi.csv": 24581
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "revision": "6e8bee3a39eb585dbd63fd59512d6e501c5fbe2058bd5971bb5b7add5bb95ad0",
+      "rows": {
+        "prezzo_alle_8.csv": 92778,
+        "anagrafica_impianti_attivi.csv": 24579
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "revision": "d969e193688c3dcf1c5a6a7f6b4e05065b4fbf70a8a14313179b265f5b12c0b0",
+      "rows": {
+        "prezzo_alle_8.csv": 92765,
+        "anagrafica_impianti_attivi.csv": 24579
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-09",
+      "revision": "a474a20778fa3b9791ab4c25772634c8a314eccf5b5229bc7f46a236ecfc06f3",
+      "rows": {
+        "prezzo_alle_8.csv": 92803,
+        "anagrafica_impianti_attivi.csv": 24581
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-10",
+      "revision": "ecd7e144db11c78d346aff97fdf140da5875644d80b4f48c23bb08dc3d63bf68",
+      "rows": {
+        "prezzo_alle_8.csv": 92876,
+        "anagrafica_impianti_attivi.csv": 24579
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-11",
+      "revision": "7da24db096815469d9c837a62befe1eca0f71c846927b275b07ecf54f97759b5",
+      "rows": {
+        "prezzo_alle_8.csv": 92852,
+        "anagrafica_impianti_attivi.csv": 24580
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "revision": "007fe3f49efd19263eeda0fba5824181ace40f49c6fca31ce06b2cea6339108d",
+      "rows": {
+        "prezzo_alle_8.csv": 92818,
+        "anagrafica_impianti_attivi.csv": 24579
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "revision": "28948808e81e05f52f13655683ac997deba6de473cb3ef1624a226a6368ec991",
+      "rows": {
+        "prezzo_alle_8.csv": 92768,
+        "anagrafica_impianti_attivi.csv": 24573
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "revision": "66eb0ce72ea5c05135aa5318bd051cfc02301d1c4a7c43cd2a6a6b585120557d",
+      "rows": {
+        "prezzo_alle_8.csv": 92757,
+        "anagrafica_impianti_attivi.csv": 24575
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "revision": "076575edd63b74692f2f6820cbdc66a061e5be347c8177451666cdfa0e668dca",
+      "rows": {
+        "prezzo_alle_8.csv": 92839,
+        "anagrafica_impianti_attivi.csv": 24576
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "revision": "88a2d6cfe4212b6e1e9210523a16211f3288b0bdab65a02b0078dec547183f3b",
+      "rows": {
+        "prezzo_alle_8.csv": 92797,
+        "anagrafica_impianti_attivi.csv": 24571
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-17",
+      "revision": "cbd221da8d63c46fd49d0ab59f9f73ba720e07a174725cfe34dc512a761b2f4b",
+      "rows": {
+        "prezzo_alle_8.csv": 92815,
+        "anagrafica_impianti_attivi.csv": 24571
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-18",
+      "revision": "32948191f1f73200f8595dff3e30e9d88d44bf5f243c9d54f7273f8c39cf806a",
+      "rows": {
+        "prezzo_alle_8.csv": 92766,
+        "anagrafica_impianti_attivi.csv": 24571
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-19",
+      "revision": "16c6813224b7bd38b638e907bff3d73ed30188b794a23788af9a1a2be33204a4",
+      "rows": {
+        "prezzo_alle_8.csv": 92740,
+        "anagrafica_impianti_attivi.csv": 24571
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "revision": "886b1d891a2d760556d21eda823947b928d722408710ae36dd922ee3c9d19721",
+      "rows": {
+        "prezzo_alle_8.csv": 92692,
+        "anagrafica_impianti_attivi.csv": 24572
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "revision": "bd20712cd0519cf471e45ec67830f49b1ee5f8cd5a89e15a6aed5a4a912292fa",
+      "rows": {
+        "prezzo_alle_8.csv": 92418,
+        "anagrafica_impianti_attivi.csv": 24573
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "revision": "ec8f52cdce30340902974b9daa798439daa668bbb3b9189e250e9c6a37cb1d58",
+      "rows": {
+        "prezzo_alle_8.csv": 92512,
+        "anagrafica_impianti_attivi.csv": 24571
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "revision": "d30ee80c91bbc50c50fc8b1cbc9a0c5deb9215978e6111f765f731e64f4cef97",
+      "rows": {
+        "prezzo_alle_8.csv": 92779,
+        "anagrafica_impianti_attivi.csv": 24572
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-24",
+      "revision": "b37d513454635524cf1c730b5b36fe50b9048f998b7c335c4d69c160978879df",
+      "rows": {
+        "prezzo_alle_8.csv": 92773,
+        "anagrafica_impianti_attivi.csv": 24568
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-25",
+      "revision": "0555f9d38f1900a1550dd57bf872aa53553afd816f07c3cff4b7e0d0a5b9871b",
+      "rows": {
+        "prezzo_alle_8.csv": 92810,
+        "anagrafica_impianti_attivi.csv": 24567
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "revision": "c7211e48353edb3f2b6526c8b47b4473db0fde545daea23ba251460fbec8c56e",
+      "rows": {
+        "prezzo_alle_8.csv": 92783,
+        "anagrafica_impianti_attivi.csv": 24567
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "revision": "d4fb64d3e75801b9386a08a5d28dc047fded733e01fa72b4f921fec049862027",
+      "rows": {
+        "prezzo_alle_8.csv": 92775,
+        "anagrafica_impianti_attivi.csv": 24563
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "revision": "135bd9b66bbc5a711fd9b98b1c685f8d95867b7618de1e0a78f3de83434b6b12",
+      "rows": {
+        "prezzo_alle_8.csv": 92560,
+        "anagrafica_impianti_attivi.csv": 24567
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "revision": "23a18f6044ea525dc25e4ccbd4c195e62b7a8bfd8b573a2e653d30df3e406cbb",
+      "rows": {
+        "prezzo_alle_8.csv": 92798,
+        "anagrafica_impianti_attivi.csv": 24568
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "revision": "87c37d6c5a16a5fcc73c0188df7075634ee0aa09d770df2dc824ac954745b209",
+      "rows": {
+        "prezzo_alle_8.csv": 92117,
+        "anagrafica_impianti_attivi.csv": 24561
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-01-31",
+      "revision": "8c822db6776b74e5aa60157a62f8d90db0e6f431668a8648a072c3d13748ed16",
+      "rows": {
+        "prezzo_alle_8.csv": 92683,
+        "anagrafica_impianti_attivi.csv": 24562
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-01",
+      "revision": "0292f0f0a0c6936c5c9b3014327b989b22ec26f3a9cd0617a1b619f583bd814d",
+      "rows": {
+        "prezzo_alle_8.csv": 92756,
+        "anagrafica_impianti_attivi.csv": 24561
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-02",
+      "revision": "35bb56cd28986b28a4a1f43f16ec8d2ccc8bbad5ae7004a7d91f149d2e739119",
+      "rows": {
+        "prezzo_alle_8.csv": 92721,
+        "anagrafica_impianti_attivi.csv": 24563
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-03",
+      "revision": "6eda5f55e65e106ed068af57d39f4932ee1e96e36e30a7411f82123b425cf2aa",
+      "rows": {
+        "prezzo_alle_8.csv": 92688,
+        "anagrafica_impianti_attivi.csv": 24568
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-04",
+      "revision": "89bb9d297b71d4cbb0bdab955b6d32bdb9f9583826be32c69830cea0594cd926",
+      "rows": {
+        "prezzo_alle_8.csv": 92727,
+        "anagrafica_impianti_attivi.csv": 24568
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-05",
+      "revision": "644a3379c828a6b3b100c0226596d86823b93fa7a34efa3427cfcad2ac0429c8",
+      "rows": {
+        "prezzo_alle_8.csv": 92728,
+        "anagrafica_impianti_attivi.csv": 24568
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-06",
+      "revision": "92a9965b05399f4317725a86c32d11f4461b9c868da57c2e942caffb548b7feb",
+      "rows": {
+        "prezzo_alle_8.csv": 92714,
+        "anagrafica_impianti_attivi.csv": 24569
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-07",
+      "revision": "e8bd48b35791bd813424ce5d72425dc676fe87f86ab131a1d59c629bdb1f4709",
+      "rows": {
+        "prezzo_alle_8.csv": 92722,
+        "anagrafica_impianti_attivi.csv": 24566
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-08",
+      "revision": "7e2be0b6b03ca8ab913560e1957e94da6135495b6fb95757b5e7007920504a12",
+      "rows": {
+        "prezzo_alle_8.csv": 92656,
+        "anagrafica_impianti_attivi.csv": 24566
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-09",
+      "revision": "8a80ee064ddfcfb691c30be55179afa1d1a9d347dbc74d7c68aad44af3f25b84",
+      "rows": {
+        "prezzo_alle_8.csv": 92553,
+        "anagrafica_impianti_attivi.csv": 24573
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-10",
+      "revision": "c70e76ac7af7cd959807d641f328738580e7ec956b16dc7d52ea991ee413a0f4",
+      "rows": {
+        "prezzo_alle_8.csv": 92657,
+        "anagrafica_impianti_attivi.csv": 24574
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "revision": "93ae9ea79b9285de3643c284927500c114bb193757846e8a40d2d0bc281b4971",
+      "rows": {
+        "prezzo_alle_8.csv": 92183,
+        "anagrafica_impianti_attivi.csv": 24573
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-12",
+      "revision": "5db636141584dd50e2cd22c9d378de24588fce24a2bcfc3c44fe4813aaad35d5",
+      "rows": {
+        "prezzo_alle_8.csv": 92647,
+        "anagrafica_impianti_attivi.csv": 24574
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-13",
+      "revision": "807bfcfc57ebe40c50055ef166f21278f8931c36a7718a576edbee6fab430699",
+      "rows": {
+        "prezzo_alle_8.csv": 92678,
+        "anagrafica_impianti_attivi.csv": 24572
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-14",
+      "revision": "939f5562f71715b8f68fa1f3ad9f5976ac9e35436fcedf7e62ca37c90bfc2bce",
+      "rows": {
+        "prezzo_alle_8.csv": 92663,
+        "anagrafica_impianti_attivi.csv": 24572
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-15",
+      "revision": "3a7e0686b7ae4023632b765f6c7545a45a2ac9eb2d56a1fa612ff5abb71e1a77",
+      "rows": {
+        "prezzo_alle_8.csv": 92619,
+        "anagrafica_impianti_attivi.csv": 24573
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-16",
+      "revision": "2d7b39fbcbe1c464edf225d833ea31fa9456f7e0c52747f1b0171772b8154b13",
+      "rows": {
+        "prezzo_alle_8.csv": 92621,
+        "anagrafica_impianti_attivi.csv": 24572
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-17",
+      "revision": "6bca5b6584416db00f730e1c3c377b92e3d22e5fbd37c7d3e8fb2ed20210968f",
+      "rows": {
+        "prezzo_alle_8.csv": 92574,
+        "anagrafica_impianti_attivi.csv": 24575
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-18",
+      "revision": "e35440982587f5bbe6dc0f9df0da53b3b6bd8804f98708f34b1952c44487d595",
+      "rows": {
+        "prezzo_alle_8.csv": 92600,
+        "anagrafica_impianti_attivi.csv": 24569
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-19",
+      "revision": "2955a607fe13d29086d6ea22d387f86e205aacb4088ff18d6296a4dbc9399b50",
+      "rows": {
+        "prezzo_alle_8.csv": 92581,
+        "anagrafica_impianti_attivi.csv": 24567
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-20",
+      "revision": "88dff72dcc32de27d1b7122e41d8636337b4f336cd1199121d1ce71ea2e9ec1b",
+      "rows": {
+        "prezzo_alle_8.csv": 92416,
+        "anagrafica_impianti_attivi.csv": 24380
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-21",
+      "revision": "08a20c34ea2d089e5555fcb3a857b311d0029d428862f7afc73fabc8e2e7befd",
+      "rows": {
+        "prezzo_alle_8.csv": 92549,
+        "anagrafica_impianti_attivi.csv": 24290
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-22",
+      "revision": "abd06c1af9783bbde451914be405b1fd006bcae60abe0fbbf7b955af6c84e8f9",
+      "rows": {
+        "prezzo_alle_8.csv": 92601,
+        "anagrafica_impianti_attivi.csv": 24291
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-23",
+      "revision": "6d9ce572168fef5b63683d67890af2b54f777d63a7b38aa6a10a9a5ce27a046f",
+      "rows": {
+        "prezzo_alle_8.csv": 92537,
+        "anagrafica_impianti_attivi.csv": 24291
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-24",
+      "revision": "6d47b2995c7b5643e562fcd4f34f94cbb969db0c3f004ca939b3a2788ea30ae2",
+      "rows": {
+        "prezzo_alle_8.csv": 92582,
+        "anagrafica_impianti_attivi.csv": 24193
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-25",
+      "revision": "ecd5424da7e8f43332860b6a3e546d6eed9bdcb35b8a9664a07fe9adcff2e3b7",
+      "rows": {
+        "prezzo_alle_8.csv": 92624,
+        "anagrafica_impianti_attivi.csv": 24068
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-26",
+      "revision": "2ca811e9643e7ad236a0bbf7f582d03a21a34c7539dd172f94b412c95ba7206c",
+      "rows": {
+        "prezzo_alle_8.csv": 92556,
+        "anagrafica_impianti_attivi.csv": 23925
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-27",
+      "revision": "8ffabb8ba0f5b940acf0b8225ddc40a52eb548bbab18f808f3ca287a966dfb6b",
+      "rows": {
+        "prezzo_alle_8.csv": 92269,
+        "anagrafica_impianti_attivi.csv": 23781
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-02-28",
+      "revision": "00d28302254da3a9adffd43ade5246df684ab7baa1623c7aa283d3be1930f981",
+      "rows": {
+        "prezzo_alle_8.csv": 92503,
+        "anagrafica_impianti_attivi.csv": 23617
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-01",
+      "revision": "a85d63a1499c5ab087b4be892f25e608d6719610215cca42c7a5b3828c3b5359",
+      "rows": {
+        "prezzo_alle_8.csv": 92502,
+        "anagrafica_impianti_attivi.csv": 23617
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-02",
+      "revision": "9d4b5721247f78cf6dba319e94a2749c088c06bbbb8732793e9b8e21c1303a6a",
+      "rows": {
+        "prezzo_alle_8.csv": 92497,
+        "anagrafica_impianti_attivi.csv": 23617
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-03",
+      "revision": "4046fc16ee3302aa4929a1a05064a642312bd7f7bd72d2f88494619d21061b39",
+      "rows": {
+        "prezzo_alle_8.csv": 92447,
+        "anagrafica_impianti_attivi.csv": 23602
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-04",
+      "revision": "92b6ab056a825f4964892b36ae3fd0ac4243bccddee0189742652b5d9c85e7a8",
+      "rows": {
+        "prezzo_alle_8.csv": 92508,
+        "anagrafica_impianti_attivi.csv": 23612
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-05",
+      "revision": "745e7708954abed5552b2a2d28b850d74560b1e5c23321075e5184fa7c3ad0d5",
+      "rows": {
+        "prezzo_alle_8.csv": 92491,
+        "anagrafica_impianti_attivi.csv": 23607
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-06",
+      "revision": "27d876aabeef7d9763b2e1431eee5865180820833194d196c72d66abf8a79df0",
+      "rows": {
+        "prezzo_alle_8.csv": 92497,
+        "anagrafica_impianti_attivi.csv": 23610
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-07",
+      "revision": "ee583e67ea0d425bac245e711c612c1f07bcc930fb979a605462ba66ab3cd73b",
+      "rows": {
+        "prezzo_alle_8.csv": 92539,
+        "anagrafica_impianti_attivi.csv": 23606
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-08",
+      "revision": "64a50d36ad24664e6731578f0e12f1680d3895390b8359f66055c9f607d33d37",
+      "rows": {
+        "prezzo_alle_8.csv": 92581,
+        "anagrafica_impianti_attivi.csv": 23604
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-09",
+      "revision": "5061229f5688baf246a1d9ee51947fd28d233c91ee7076de345b57493586f9c0",
+      "rows": {
+        "prezzo_alle_8.csv": 92570,
+        "anagrafica_impianti_attivi.csv": 23605
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-10",
+      "revision": "cd5932d065bfcd117e959fc7ddb015bbd91f69f8cce490ac74115bf748277609",
+      "rows": {
+        "prezzo_alle_8.csv": 92259,
+        "anagrafica_impianti_attivi.csv": 23608
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-11",
+      "revision": "413d85d784e093783a819a3f7d46d4087a5b929cb0e6c99f6d8724681261a65a",
+      "rows": {
+        "prezzo_alle_8.csv": 92556,
+        "anagrafica_impianti_attivi.csv": 23610
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-12",
+      "revision": "ac5e26b57a573736a2d41045b7fca55d43c4f6b693545d54bc7fa491e0ef010c",
+      "rows": {
+        "prezzo_alle_8.csv": 92510,
+        "anagrafica_impianti_attivi.csv": 23611
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-13",
+      "revision": "03bdc9061bce3ae819de671f4b27f4ccaf85dd57233d29514ce6e5082c5b7f49",
+      "rows": {
+        "prezzo_alle_8.csv": 92513,
+        "anagrafica_impianti_attivi.csv": 23606
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-14",
+      "revision": "9ba632bb9f0504995404a5e9f915c9409a921576572cd56e76c5f6a325bb4c8e",
+      "rows": {
+        "prezzo_alle_8.csv": 92538,
+        "anagrafica_impianti_attivi.csv": 23604
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-15",
+      "revision": "7f0216b17ed76c382da96b763d7e578d52165df02722dac41209cfd5ff501799",
+      "rows": {
+        "prezzo_alle_8.csv": 92582,
+        "anagrafica_impianti_attivi.csv": 23604
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-16",
+      "revision": "a948a843031f690cef7343f52faa2b58daa348a0102b2049c82ae81a8c88a34e",
+      "rows": {
+        "prezzo_alle_8.csv": 92521,
+        "anagrafica_impianti_attivi.csv": 23608
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-17",
+      "revision": "97601f659cfe329723d6bc9b557de53e91245806bd692996a918a49c4a3ec4c2",
+      "rows": {
+        "prezzo_alle_8.csv": 92458,
+        "anagrafica_impianti_attivi.csv": 23601
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-18",
+      "revision": "0e49939b326574c90287f04d4b8e75b3a052245ce5bd9c50539952329b68c815",
+      "rows": {
+        "prezzo_alle_8.csv": 92552,
+        "anagrafica_impianti_attivi.csv": 23601
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-19",
+      "revision": "8db1e0a29899202c30b0e612141faab413d65e2a463ebe6662887febcb57aa38",
+      "rows": {
+        "prezzo_alle_8.csv": 92588,
+        "anagrafica_impianti_attivi.csv": 23605
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-20",
+      "revision": "d8e173f1c49bee50c11f1ae7c5c2dbc71cccac4cb9c34b80e695d2a8c74ac88c",
+      "rows": {
+        "prezzo_alle_8.csv": 92654,
+        "anagrafica_impianti_attivi.csv": 23607
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-21",
+      "revision": "44a528730bd746f4525225cd9fab9f1d8a59f77b99305be122cbd94fbe0dd997",
+      "rows": {
+        "prezzo_alle_8.csv": 91976,
+        "anagrafica_impianti_attivi.csv": 23609
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-22",
+      "revision": "fac24c60e201195fc8ccda770a0def363f7e1220e9a8d9065c18e500f1f1ae30",
+      "rows": {
+        "prezzo_alle_8.csv": 92441,
+        "anagrafica_impianti_attivi.csv": 23607
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-23",
+      "revision": "54fa39532c07b6fddfa66640ffdaf7f24c8bf340141933f090502ef06872ea53",
+      "rows": {
+        "prezzo_alle_8.csv": 92355,
+        "anagrafica_impianti_attivi.csv": 23606
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-24",
+      "revision": "9589f6473af12e2b8d9296384ab076a62fda96a2337d84f16a5087d553bae10c",
+      "rows": {
+        "prezzo_alle_8.csv": 92589,
+        "anagrafica_impianti_attivi.csv": 23611
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-25",
+      "revision": "70453a9577a6c29eaa40f2a1be6f648aef853781127b5478dfd32a9dbfd30020",
+      "rows": {
+        "prezzo_alle_8.csv": 92674,
+        "anagrafica_impianti_attivi.csv": 23620
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-26",
+      "revision": "05c8f69b57c201736c16e9d482b5e911921a6e691e4ed08321db9c2a3db17c51",
+      "rows": {
+        "prezzo_alle_8.csv": 92670,
+        "anagrafica_impianti_attivi.csv": 23625
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-27",
+      "revision": "96136c4ddce9f0a8831cfcb58351404203fd914feb4747ec55bdd3c2e3665e26",
+      "rows": {
+        "prezzo_alle_8.csv": 92569,
+        "anagrafica_impianti_attivi.csv": 23629
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-28",
+      "revision": "79f1dac6b417b7236cc5b94778a7587988a46ebe009d4bf2089d4b04c44008ac",
+      "rows": {
+        "prezzo_alle_8.csv": 92683,
+        "anagrafica_impianti_attivi.csv": 23631
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-29",
+      "revision": "235a72a8bd089cf0f6c25b7de1d13b48c7731b308579143a9cda2b285b9b985d",
+      "rows": {
+        "prezzo_alle_8.csv": 92708,
+        "anagrafica_impianti_attivi.csv": 23631
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-30",
+      "revision": "5461e8a0eae0739cbfae459e796399b7f6c80cd9b7ddd1acfb09bd05c67d2bcd",
+      "rows": {
+        "prezzo_alle_8.csv": 92664,
+        "anagrafica_impianti_attivi.csv": 23630
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    },
+    {
+      "date": "2026-03-31",
+      "revision": "61ce70efbfb67f1f13f05945e1a2705ba19080cc0f245f815e0398031f6aedb9",
+      "rows": {
+        "prezzo_alle_8.csv": 92423,
+        "anagrafica_impianti_attivi.csv": 23630
+      },
+      "quality": {
+        "prezzo_alle_8.csv": {
+          "repaired": 0,
+          "rejected": 0
+        },
+        "anagrafica_impianti_attivi.csv": {
+          "repaired": 0,
+          "rejected": 0
+        }
+      }
+    }
+  ],
+  "unpaired": [],
+  "failed": [],
+  "archive_errors": []
+}
