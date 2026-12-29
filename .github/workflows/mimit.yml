@@ -1,0 +1,76 @@
+name: MIMIT - storico prezzi e database
+on:
+  schedule:
+    - cron: '42 8 * * *'
+      timezone: Europe/Rome
+    - cron: '7 9 * * *'
+      timezone: Europe/Rome
+    - cron: '17 12 * * *'
+      timezone: Europe/Rome
+  workflow_dispatch:
+    inputs:
+      rebuild_database:
+        description: 'Genera database SQLite completo scaricabile'
+        type: boolean
+        default: true
+      backfill:
+        description: 'Recupera anche le rilevazioni dai commit precedenti'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mimit.yml'
+      - 'scripts/mimit.py'
+permissions:
+  contents: write
+concurrency:
+  group: mimit-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Recover historical snapshots
+        if: github.event_name == 'push' || inputs.backfill == true
+        run: |
+          if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi
+          python3 scripts/mimit.py backfill
+      - name: Download and validate MIMIT
+        id: sync
+        shell: bash
+        run: |
+          set +e
+          python3 scripts/mimit.py sync
+          rc=$?
+          set -e
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+      - name: Publish archive and sync status
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest history
+          if ! git diff --cached --quiet; then
+            git commit -m "MIMIT: archive and synchronization status"
+            git push origin HEAD:main
+          fi
+      - name: Build analytical SQLite
+        if: github.event_name == 'push' || inputs.rebuild_database == true
+        run: python3 scripts/mimit.py build-db --out output/mimit.sqlite
+      - name: Publish SQLite download
+        if: github.event_name == 'push' || inputs.rebuild_database == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: mimit-database
+          path: output/mimit.sqlite
+          if-no-files-found: error
+          retention-days: 7
+      - name: Signal failed download
+        if: always() && steps.sync.outputs.exit_code != '0'
+        run: exit 1
