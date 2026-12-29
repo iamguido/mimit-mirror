@@ -17,11 +17,14 @@ on:
         description: 'Recupera anche le rilevazioni dai commit precedenti'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/mimit.yml'
-      - 'scripts/mimit.py'
+      start_date:
+        description: 'Data iniziale SQLite (AAAA-MM-GG, vuoto = tutto)'
+        type: string
+        required: false
+      end_date:
+        description: 'Data finale SQLite (AAAA-MM-GG, vuoto = tutto)'
+        type: string
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -31,14 +34,14 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 1
       - name: Recover historical snapshots
-        if: github.event_name == 'push' || inputs.backfill == true
+        if: inputs.backfill == true
         run: |
           if [ "$(git rev-parse --is-shallow-repository)" = true ]; then git fetch --unshallow; fi
           python3 scripts/mimit.py backfill
@@ -62,10 +65,17 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Build analytical SQLite
-        if: github.event_name == 'push' || inputs.rebuild_database == true
-        run: python3 scripts/mimit.py build-db --out output/mimit.sqlite
+        if: inputs.rebuild_database == true
+        env:
+          FROM_DATE: ${{ inputs.start_date }}
+          TO_DATE: ${{ inputs.end_date }}
+        run: |
+          args=(build-db --out output/mimit.sqlite)
+          if [ -n "$FROM_DATE" ]; then args+=(--from "$FROM_DATE"); fi
+          if [ -n "$TO_DATE" ]; then args+=(--to "$TO_DATE"); fi
+          python3 scripts/mimit.py "${args[@]}"
       - name: Publish SQLite download
-        if: github.event_name == 'push' || inputs.rebuild_database == true
+        if: inputs.rebuild_database == true
         uses: actions/upload-artifact@v4
         with:
           name: mimit-database

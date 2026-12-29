@@ -45,29 +45,36 @@ def decode(raw):
 def read_csv(raw, index, min_rows=None):
     f = io.StringIO(decode(raw), newline="")
     line = f.readline().strip()
-    match = re.fullmatch(r"Estrazione\s+del\s+(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})(?:\s*\|+)?", line, re.I)
+    match = re.fullmatch(r"Estrazione\s+del\s+(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})(?:\s*[|;]+)?", line, re.I)
     if not match:
         raise ValueError(f"{NAMES[index]}: invalid extraction header {line[:100]!r}")
     value = match.group(1)
     day = date.fromisoformat(value) if "-" in value else datetime.strptime(value, "%d/%m/%Y").date()
     if day > today():
         raise ValueError(f"{NAMES[index]}: future extraction {day}")
-    header = tuple(s.strip() for s in f.readline().strip().split("|"))
-    if header != HEADERS[index]:
-        raise ValueError(f"{NAMES[index]}: unexpected fields {header!r}")
+    header_line = f.readline().strip()
+    delimiter = None
+    for candidate in ("|", ";"):
+        header = tuple(s.strip().strip('"') for s in header_line.split(candidate))
+        if tuple(s.casefold() for s in header) == tuple(s.casefold() for s in HEADERS[index]):
+            delimiter = candidate
+            break
+    if delimiter is None:
+        raise ValueError(f"{NAMES[index]}: unexpected fields {header_line[:200]!r}")
+    # The Ministry changed the separator on 10 February 2026; retain source bytes.
     rows, issues = [], []
     for line_no, line in enumerate(f, 3):
         raw_line = line.rstrip("\r\n")
         if not raw_line.strip():
             continue
-        parts = raw_line.split("|")
+        parts = raw_line.split(delimiter)
         try:
-            row = next(csv.reader([raw_line], delimiter="|", strict=True))
+            row = next(csv.reader([raw_line], delimiter=delimiter, strict=True))
         except csv.Error:
             row = parts
         if len(row) != len(header):
             row = parts
-        if index == 1 and len(row) > len(header) and "gestori.prezzibenzina.it" in raw_line:
+        if index == 1 and delimiter == "|" and len(row) > len(header) and "gestori.prezzibenzina.it" in raw_line:
             # The known vendor suffix occurs in names and sometimes in the operator field.
             # Protect only pipes immediately preceding that suffix, never guess other fields.
             token = "\ue000"

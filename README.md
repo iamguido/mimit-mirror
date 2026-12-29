@@ -5,7 +5,7 @@ Fonte: [MIMIT Open Data](https://www.mimit.gov.it/it/open-data/elenco-dataset/ca
 
 ## Aggiornamenti
 
-GitHub Actions tenta il download alle **08:42, 09:07 e 12:17 Europe/Rome**. Le esecuzioni possono partire in ritardo. Il workflow si avvia anche dopo le modifiche allo script e può essere lanciato manualmente.
+GitHub Actions tenta il download alle **08:42, 09:07 e 12:17 Europe/Rome**. Le esecuzioni possono partire in ritardo. Il workflow può essere lanciato manualmente.
 I tre tentativi per esecuzione non sovrascrivono dati validi con file parziali, discordanti, futuri o più vecchi.
 I CSV rimangono nel formato originale. Non si presume che la data del commit sia la data MIMIT.
 
@@ -50,3 +50,10 @@ ORDER BY extraction_date, carburante, minimo;
 Per una media per singolo impianto, deduplicare prima per data, ID e carburante. Le quotazioni GPL/metano possono avere modalità differenti, da distinguere nell'analisi. I record originali non vengono eliminati dal database.
 
 Lo storico aumenta nel tempo: il repository conserva tutti i CSV, sfruttando la deduplicazione dei blob Git per contenuti identici. Monitorare la crescita; se necessario, spostare gli archivi storici in storage dedicato in futuro.
+
+## Recupero dei trimestri ufficiali 2026
+
+Il workflow [MIMIT - recupero storico 2026](.github/workflows/history-2026.yml) importa i dati nazionali dall'[archivio ufficiale trimestrale MIMIT](https://www.mimit.gov.it/index.php/it/open-data/elenco-dataset/carburanti-archivio-prezzi).
+Conserva i CSV originali anche quando il separatore è il punto e virgola (prima del 10/02/2026). Accoppia i file per data effettiva di estrazione, non per nome, evita duplicati con SHA-256 e non altera `latest/`. Non ricostruisce giornate mancanti; le rilevazioni ambigue o non valide vengono segnalate.
+I manifest di copertura `history/_imports/2026-Q*.json` indicano le date importate, mancanti, ambigue e gli errori. Il quarto trimestre viene verificato settimanalmente dopo la fine del 2026, solo se pubblicato dal MIMIT.
+Per analisi di grandi volumi, in Actions → MIMIT - storico prezzi e database → Run workflow, indicare `start_date` e `end_date` per generare una porzione del database (ad esempio un mese o un trimestre). La versione integrale può richiedere diversi gigabyte.

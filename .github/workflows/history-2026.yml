@@ -1,0 +1,45 @@
+name: MIMIT - recupero storico 2026
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/history-2026.yml'
+      - 'scripts/import_2026.py'
+  workflow_dispatch:
+  schedule:
+    - cron: '31 13 * * 1'
+      timezone: Europe/Rome
+permissions:
+  contents: write
+concurrency:
+  group: mimit-main
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Import official archives and publish each quarter
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          failures=0
+          for q in 1 2 3 4; do
+            rc=0
+            python3 scripts/import_2026.py --quarter "$q" || rc=$?
+            if [ -d history ]; then
+              git add history
+              if ! git diff --cached --quiet; then
+                git commit -m "MIMIT: archive 2026 Q$q and import coverage"
+                git push origin HEAD:main
+              fi
+            fi
+            if [ "$rc" -ne 0 ]; then failures=1; fi
+          done
+          exit "$failures"
