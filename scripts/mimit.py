@@ -67,9 +67,17 @@ def read_csv(raw, index, min_rows=None):
             row = parts
         if len(row) != len(header):
             row = parts
-        if index == 1 and len(row) == 11 and row[5].strip() == "gestori.prezzibenzina.it":
-            row = row[:4] + ["|".join(row[4:6])] + row[6:]
-            issues.append((line_no, "repaired", raw_line, "Unescaped pipe in station name"))
+        if index == 1 and len(row) > len(header) and "gestori.prezzibenzina.it" in raw_line:
+            # The known vendor suffix occurs in names and sometimes in the operator field.
+            # Protect only pipes immediately preceding that suffix, never guess other fields.
+            token = "\ue000"
+            if token not in raw_line:
+                protected = re.sub(r"\|+\s*gestori\.prezzibenzina\.it",
+                                   lambda x: x.group().replace("|", token), raw_line)
+                repaired = [field.replace(token, "|") for field in protected.split("|")]
+                if len(repaired) == len(header):
+                    row = repaired
+                    issues.append((line_no, "repaired", raw_line, "Unescaped pipe in vendor suffix"))
         if len(row) != len(header) or not row[0].strip().isdigit():
             issues.append((line_no, "rejected", raw_line, "Ambiguous or malformed record"))
             continue
@@ -111,6 +119,10 @@ def archive(pair, observed_at, source):
         old = json.loads((dest / "manifest.json").read_text())
         if old["sha256"] != meta["sha256"] or any(digest((dest / n).read_bytes()) != h for n,h in zip(NAMES,hashes)):
             raise ValueError(f"Archive integrity error: {dest}")
+        if old.get("rows") != meta["rows"] or old.get("quality") != meta["quality"]:
+            # Raw bytes and original observation time are immutable; parse diagnostics can improve.
+            old.update({"rows": meta["rows"], "quality": meta["quality"], "quality_revalidated_at": now()})
+            write_json(dest / "manifest.json", old)
         return old
     dest.mkdir(parents=True, exist_ok=True)
     for name, raw in zip(NAMES, pair):
@@ -173,6 +185,9 @@ def sync():
                 status["result"] = "source_older_than_mirror"
             elif day == old["ultima_estrazione"] and new == pair:
                 status["result"] = "unchanged"
+                if old.get("righe") != meta["rows"] or old.get("quality") != meta["quality"]:
+                    old.update({"righe": meta["rows"], "quality": meta["quality"]})
+                    write_json(ROOT / "latest/latest.json", old)
             else:
                 for n, raw in zip(NAMES, new):
                     (ROOT / "latest" / n).write_bytes(raw)
@@ -180,7 +195,7 @@ def sync():
                     "ultima_estrazione": day, "aggiornato_il": now(),
                     "files": {"prezzo_alle_8": "latest/" + NAMES[0],
                               "anagrafica_impianti_attivi": "latest/" + NAMES[1]},
-                    "sha256": meta["sha256"], "righe": meta["rows"], "revision": meta["revision"]})
+                    "sha256": meta["sha256"], "righe": meta["rows"], "quality": meta["quality"], "revision": meta["revision"]})
                 status["result"] = "updated"
             status["mirror_extraction"] = max(day, old["ultima_estrazione"])
             if status["age_days"] > 0:
