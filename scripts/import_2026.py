@@ -60,6 +60,46 @@ def inventory(path, out, expected):
                 errors.append({"file":member.name,"error":str(e)})
     return indexed,errors
 
+def coverage_outcome(imported_days, expected_days, unpaired, failed, archive_errors):
+    """Only dates absent from both healthy source archives are non-fatal."""
+    missing_source = [x["date"] for x in unpaired
+                      if x["price_versions"] == 0 and x["station_versions"] == 0]
+    technical_errors = bool(
+        failed or archive_errors or len(missing_source) != len(unpaired)
+        or imported_days == 0 or imported_days + len(missing_source) != expected_days
+    )
+    return missing_source, technical_errors
+
+def report_coverage(q, status):
+    missing_source, technical_errors = coverage_outcome(
+        status["imported_days"], status["expected_days"], status["unpaired"],
+        status["failed"], status["archive_errors"])
+    print(f"Q{q}: {status['imported_days']}/{status['expected_days']} imported", flush=True)
+    if missing_source:
+        print(f"::warning::Q{q}: dates absent from both source archives: {', '.join(missing_source)}", flush=True)
+    if technical_errors:
+        print(f"::error::Q{q}: incomplete/ambiguous pairs, archive errors, import errors or invalid coverage; inspect manifest", flush=True)
+    return 2 if technical_errors else 0
+
+def check_recorded(q):
+    """Check existing import coverage without downloading quarterly archives."""
+    import json
+    status_path = mimit.ROOT / "history" / "_imports" / f"{YEAR}-Q{q}.json"
+    if not status_path.exists():
+        print(f"::error::Q{q}: no recorded import manifest")
+        return 1
+    status = json.loads(status_path.read_text())
+    if status.get("expected_days") != len(quarter_days(q)) or status.get("quarter") != q or status.get("year") != YEAR:
+        print(f"::error::Q{q}: invalid recorded coverage metadata")
+        return 1
+    if status["result"] == "not_yet_published" and q == 4:
+        print(f"Q{q}: {status['reason']}")
+        return 0
+    if status["result"] not in ("complete", "partial"):
+        print(f"::error::Q{q}: {status['result']}")
+        return 1
+    return report_coverage(q, status)
+
 def import_quarter(q):
     expected=quarter_days(q)
     status_path=mimit.ROOT/"history"/"_imports"/f"{YEAR}-Q{q}.json"
@@ -103,11 +143,13 @@ def import_quarter(q):
                     imported.append({"date":day,"revision":meta["revision"],"rows":meta["rows"],"quality":meta.get("quality",{})})
                 except (ValueError,OSError) as e:
                     failed.append({"date":day,"reason":str(e)})
-            status.update(result="complete" if len(imported)==len(expected) else "partial",
-                          imported_days=len(imported),imported=imported,unpaired=unpaired,failed=failed,archive_errors=errors)
+            missing_source, technical_errors = coverage_outcome(
+                len(imported), len(expected), unpaired, failed, errors)
+            status.update(result="complete" if len(imported)==len(expected) and not technical_errors else "partial",
+                          imported_days=len(imported),imported=imported,unpaired=unpaired,failed=failed,archive_errors=errors,
+                          missing_source_days=missing_source,technical_errors=technical_errors)
             mimit.write_json(status_path,status)
-            print(f"Q{q}: {len(imported)}/{len(expected)} imported",flush=True)
-            return 0 if len(imported)==len(expected) else 2
+            return report_coverage(q,status)
     except (OSError,ValueError,tarfile.TarError,subprocess.CalledProcessError) as e:
         status.update(result="download_or_archive_error",error=str(e))
         mimit.write_json(status_path,status)
@@ -117,5 +159,6 @@ def import_quarter(q):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--quarter",type=int,choices=(1,2,3,4),required=True)
+    p.add_argument("--check-recorded",action="store_true",help="Validate recorded coverage without downloads")
     args=p.parse_args()
-    raise SystemExit(import_quarter(args.quarter))
+    raise SystemExit(check_recorded(args.quarter) if args.check_recorded else import_quarter(args.quarter))

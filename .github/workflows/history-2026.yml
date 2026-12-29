@@ -20,11 +20,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 1
+      - name: Validate recorded coverage without downloads
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          failures=0
+          for q in 1 2 3 4; do
+            python3 scripts/import_2026.py --quarter "$q" --check-recorded || failures=1
+          done
+          exit "$failures"
       - name: Import official archives and publish each quarter
+        if: github.event_name != 'push'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"

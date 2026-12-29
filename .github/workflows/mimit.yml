@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 1
@@ -76,7 +76,7 @@ jobs:
           python3 scripts/mimit.py "${args[@]}"
       - name: Publish SQLite download
         if: inputs.rebuild_database == true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: mimit-database
           path: output/mimit.sqlite
