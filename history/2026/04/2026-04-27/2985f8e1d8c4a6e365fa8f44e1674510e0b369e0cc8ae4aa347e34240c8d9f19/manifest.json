@@ -1,0 +1,24 @@
+{
+  "extraction_date": "2026-04-27",
+  "revision": "2985f8e1d8c4a6e365fa8f44e1674510e0b369e0cc8ae4aa347e34240c8d9f19",
+  "observed_at": "2026-12-29T10:11:54Z",
+  "source": "official-mimit-quarterly:2026-Q2",
+  "rows": {
+    "prezzo_alle_8.csv": 92971,
+    "anagrafica_impianti_attivi.csv": 23768
+  },
+  "quality": {
+    "prezzo_alle_8.csv": {
+      "repaired": 0,
+      "rejected": 0
+    },
+    "anagrafica_impianti_attivi.csv": {
+      "repaired": 79,
+      "rejected": 1
+    }
+  },
+  "sha256": {
+    "prezzo_alle_8.csv": "be82627ed5fecac39a4077aeee744056df4757227415ffa21327a36d0a9784d3",
+    "anagrafica_impianti_attivi.csv": "d4828686781907b59f3d0c776da2be964bdb851c073787e8381f556904ffe5d4"
+  }
+}
