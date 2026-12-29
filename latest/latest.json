@@ -11,7 +11,17 @@
   },
   "righe": {
     "prezzo_alle_8.csv": 92910,
-    "anagrafica_impianti_attivi.csv": 24026
+    "anagrafica_impianti_attivi.csv": 24030
   },
-  "revision": "2603424a87f43212a896b5d0e23512e29ed48d2db21fe154804a0e6dd7518cf2"
+  "revision": "2603424a87f43212a896b5d0e23512e29ed48d2db21fe154804a0e6dd7518cf2",
+  "quality": {
+    "prezzo_alle_8.csv": {
+      "repaired": 0,
+      "rejected": 0
+    },
+    "anagrafica_impianti_attivi.csv": {
+      "repaired": 116,
+      "rejected": 0
+    }
+  }
 }
