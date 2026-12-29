@@ -1,0 +1,12 @@
+{
+  "quarter": 4,
+  "year": 2026,
+  "checked_at": "2026-12-29T10:18:53Z",
+  "urls": [
+    "https://opendatacarburanti.mise.gov.it/categorized/prezzo_alle_8/2026/2026_4_tr.tar.gz",
+    "https://opendatacarburanti.mise.gov.it/categorized/anagrafica_impianti_attivi/2026/2026_4_tr.tar.gz"
+  ],
+  "expected_days": 92,
+  "result": "not_yet_published",
+  "reason": "Quarter not closed"
+}
