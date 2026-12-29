@@ -5,7 +5,7 @@
   "source": "git:eb44265f6de50c5cf1c668a63ff7ddc3a41fa3fa",
   "rows": {
     "prezzo_alle_8.csv": 92756,
-    "anagrafica_impianti_attivi.csv": 23945
+    "anagrafica_impianti_attivi.csv": 23947
   },
   "quality": {
     "prezzo_alle_8.csv": {
@@ -13,12 +13,13 @@
       "rejected": 0
     },
     "anagrafica_impianti_attivi.csv": {
-      "repaired": 108,
-      "rejected": 2
+      "repaired": 110,
+      "rejected": 0
     }
   },
   "sha256": {
     "prezzo_alle_8.csv": "cde0cca5851ebdeb2e83434d811278d7bea702769e3eb062594dcfa5e9975e0d",
     "anagrafica_impianti_attivi.csv": "5aa8b1185a952434a807d3ceee0bf891a1edfc835d8535d3f27e003f7f7fa67f"
-  }
+  },
+  "quality_revalidated_at": "2026-12-29T08:35:08Z"
 }

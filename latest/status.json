@@ -1,24 +1,9 @@
 {
-  "checked_at": "2026-12-29T08:32:56Z",
+  "checked_at": "2026-12-29T08:35:16Z",
   "source": "https://www.mimit.gov.it/images/exportCSV/",
-  "previous_extraction": "2026-12-27",
-  "source_extraction": "2026-12-28",
-  "rows": {
-    "prezzo_alle_8.csv": 92910,
-    "anagrafica_impianti_attivi.csv": 24026
-  },
-  "quality": {
-    "prezzo_alle_8.csv": {
-      "repaired": 0,
-      "rejected": 0
-    },
-    "anagrafica_impianti_attivi.csv": {
-      "repaired": 112,
-      "rejected": 4
-    }
-  },
-  "age_days": 1,
-  "attempts": 1,
-  "result": "updated",
+  "previous_extraction": "2026-12-28",
+  "result": "download_or_validation_failed",
+  "error": "<urlopen error timed out>",
+  "attempts": 3,
   "mirror_extraction": "2026-12-28"
 }

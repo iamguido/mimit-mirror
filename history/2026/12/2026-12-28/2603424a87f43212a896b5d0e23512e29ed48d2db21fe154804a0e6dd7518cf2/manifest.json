@@ -5,7 +5,7 @@
   "source": "official-mimit",
   "rows": {
     "prezzo_alle_8.csv": 92910,
-    "anagrafica_impianti_attivi.csv": 24026
+    "anagrafica_impianti_attivi.csv": 24030
   },
   "quality": {
     "prezzo_alle_8.csv": {
@@ -13,12 +13,13 @@
       "rejected": 0
     },
     "anagrafica_impianti_attivi.csv": {
-      "repaired": 112,
-      "rejected": 4
+      "repaired": 116,
+      "rejected": 0
     }
   },
   "sha256": {
     "prezzo_alle_8.csv": "fa53f1e9c4dbe91056985f5904b0b434d9394d0e99ff8a45f3320b33e64fc99f",
     "anagrafica_impianti_attivi.csv": "1f21d97909b4a2522564733d383a4462cc467d8123f04cb1bb14c95364d95390"
-  }
+  },
+  "quality_revalidated_at": "2026-12-29T08:35:16Z"
 }
