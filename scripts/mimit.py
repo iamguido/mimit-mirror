@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import http.client
 import io
 import json
 import re
@@ -51,20 +52,34 @@ def read_csv(raw, index, min_rows=None):
     day = date.fromisoformat(value) if "-" in value else datetime.strptime(value, "%d/%m/%Y").date()
     if day > today():
         raise ValueError(f"{NAMES[index]}: future extraction {day}")
-    reader = csv.reader(f, delimiter="|")
-    header = tuple(s.strip() for s in next(reader))
+    header = tuple(s.strip() for s in f.readline().strip().split("|"))
     if header != HEADERS[index]:
         raise ValueError(f"{NAMES[index]}: unexpected fields {header!r}")
-    rows = []
-    for line_no, row in enumerate(reader, 3):
-        if not row or not any(row):
+    rows, issues = [], []
+    for line_no, line in enumerate(f, 3):
+        raw_line = line.rstrip("\r\n")
+        if not raw_line.strip():
             continue
+        parts = raw_line.split("|")
+        try:
+            row = next(csv.reader([raw_line], delimiter="|", strict=True))
+        except csv.Error:
+            row = parts
+        if len(row) != len(header):
+            row = parts
+        if index == 1 and len(row) == 11 and row[5].strip() == "gestori.prezzibenzina.it":
+            row = row[:4] + ["|".join(row[4:6])] + row[6:]
+            issues.append((line_no, "repaired", raw_line, "Unescaped pipe in station name"))
         if len(row) != len(header) or not row[0].strip().isdigit():
-            raise ValueError(f"{NAMES[index]}: malformed record at logical row {line_no}")
+            issues.append((line_no, "rejected", raw_line, "Ambiguous or malformed record"))
+            continue
         rows.append(row)
+    rejected = sum(issue[1] == "rejected" for issue in issues)
     if len(rows) < (MIN_ROWS[index] if min_rows is None else min_rows):
         raise ValueError(f"{NAMES[index]}: suspiciously short file ({len(rows)} rows)")
-    return day.isoformat(), rows
+    if rejected > max(10, len(rows) * .005):
+        raise ValueError(f"{NAMES[index]}: too many malformed rows ({rejected})")
+    return day.isoformat(), rows, issues
 
 def validate(pair):
     results = [read_csv(raw, i) for i, raw in enumerate(pair)]
@@ -74,7 +89,9 @@ def validate(pair):
     matched = sum(x[0] in ids for x in results[0][1])
     if matched < len(results[0][1]) * .9:
         raise ValueError("Less than 90% of price rows match the active station register")
-    return results[0][0], [len(x[1]) for x in results]
+    quality = {name: {kind: sum(y[1] == kind for y in x[2]) for kind in ("repaired", "rejected")}
+               for name,x in zip(NAMES,results)}
+    return results[0][0], [len(x[1]) for x in results], quality
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -84,12 +101,12 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 def archive(pair, observed_at, source):
-    day, counts = validate(pair)
+    day, counts, quality = validate(pair)
     hashes = [digest(raw) for raw in pair]
     revision = digest("".join(hashes).encode())
     dest = ROOT / "history" / day[:4] / day[5:7] / day / revision
     meta = {"extraction_date": day, "revision": revision, "observed_at": observed_at,
-            "source": source, "rows": dict(zip(NAMES, counts)), "sha256": dict(zip(NAMES, hashes))}
+            "source": source, "rows": dict(zip(NAMES, counts)), "quality": quality, "sha256": dict(zip(NAMES, hashes))}
     if (dest / "manifest.json").exists():
         old = json.loads((dest / "manifest.json").read_text())
         if old["sha256"] != meta["sha256"] or any(digest((dest / n).read_bytes()) != h for n,h in zip(NAMES,hashes)):
@@ -105,7 +122,7 @@ def archive(pair, observed_at, source):
 def current():
     manifest = json.loads((ROOT / "latest/latest.json").read_text())
     pair = [(ROOT / "latest" / n).read_bytes() for n in NAMES]
-    day, _ = validate(pair)
+    day, _, _ = validate(pair)
     if manifest["ultima_estrazione"] != day:
         raise ValueError("Current manifest and CSV dates disagree")
     return manifest, pair
@@ -120,7 +137,7 @@ def backfill():
         try:
             m = json.loads(git("show", f"{commit}:latest/latest.json"))
             pair = [git("show", f"{commit}:latest/{n}") for n in NAMES]
-            day, _ = validate(pair)
+            day, _, _ = validate(pair)
             if m["ultima_estrazione"] != day:
                 raise ValueError("manifest date differs")
             stamp = m.get("aggiornato_il") or git("show", "-s", "--format=%cI", commit).decode().strip()
@@ -137,16 +154,20 @@ def download(name):
         return data
 
 def sync():
-    old, pair = current()
-    archive(pair, old.get("aggiornato_il", now()), "existing-mirror")
+    try:
+        old, pair = current()
+        archive(pair, old.get("aggiornato_il", now()), "existing-mirror")
+    except (OSError, ValueError, KeyError) as e:
+        write_json(ROOT / "latest/status.json", {"checked_at": now(), "result": "existing_mirror_invalid", "error": str(e)})
+        return 1
     status = {"checked_at": now(), "source": BASE_URL, "previous_extraction": old["ultima_estrazione"]}
     error = None
     for attempt in range(1, 4):
         try:
             new = [download(n) for n in NAMES]
-            day, counts = validate(new)
+            day, counts, quality = validate(new)
             meta = archive(new, now(), "official-mimit")
-            status.update({"source_extraction": day, "rows": dict(zip(NAMES, counts)),
+            status.update({"source_extraction": day, "rows": dict(zip(NAMES, counts)), "quality": quality,
                            "age_days": (today() - date.fromisoformat(day)).days, "attempts": attempt})
             if day < old["ultima_estrazione"]:
                 status["result"] = "source_older_than_mirror"
@@ -166,7 +187,7 @@ def sync():
                 print(f"::warning::MIMIT extraction {day} is {status['age_days']} day(s) old")
             write_json(ROOT / "latest/status.json", status)
             return 0
-        except (OSError, ValueError, UnicodeError, csv.Error) as e:
+        except (OSError, ValueError, UnicodeError, csv.Error, http.client.HTTPException) as e:
             error = str(e)
             print(f"Attempt {attempt}/3 failed: {error}", file=sys.stderr)
             if attempt < 3:
@@ -190,6 +211,7 @@ CREATE TABLE prices (
  carburante TEXT, prezzo_originale TEXT, prezzo_millesimi INTEGER,
  is_self INTEGER, comunicazione_originale TEXT, comunicazione_iso TEXT,
  PRIMARY KEY(revision,row_number), FOREIGN KEY(revision) REFERENCES snapshots(revision));
+CREATE TABLE import_issues (revision TEXT NOT NULL, file_name TEXT NOT NULL, line_number INTEGER, severity TEXT, raw_line TEXT, reason TEXT);
 CREATE INDEX idx_station_join ON stations(revision,id_impianto);
 CREATE INDEX idx_station_geo ON stations(provincia,comune,bandiera,revision);
 CREATE INDEX idx_price_join ON prices(revision,id_impianto,carburante,is_self);
@@ -253,6 +275,9 @@ def build_db(output, start=None, end=None):
             db.executemany("INSERT INTO prices VALUES (?,?,?,?,?,?,?,?,?)",
                            ((rev,i,int(r[0]),r[1],r[2],mills(r[2]),mode(r[3]),r[4],timestamp(r[4]))
                             for i,r in enumerate(p,1)))
+            for name, result in zip(NAMES,results):
+                db.executemany("INSERT INTO import_issues VALUES (?,?,?,?,?,?)",
+                               ((rev,name,*issue) for issue in result[2]))
             count += 1
         if count == 0:
             raise ValueError("No snapshot in selected date range")

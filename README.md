@@ -31,6 +31,7 @@ Tabelle:
 - `snapshots`: data estrazione, revisione, provenienza, data acquisizione e conteggi.
 - `stations`: anagrafica completa di ogni rilevazione nazionale.
 - `prices`: tutte le comunicazioni, carburanti e modalità; prezzo originale, prezzo in millesimi ove rappresentabile e timestamp originale/normalizzato.
+- `import_issues`: righe riparate o non interpretabili (testo originale e motivazione). I CSV originali rimangono intatti. Un alto numero di anomalie blocca la pubblicazione.
 - `daily_revisions`: ultima revisione conosciuta per ogni data.
 - `daily_prices`: prezzi con anagrafica della stessa revisione, inclusi record senza corrispondenza.
 
