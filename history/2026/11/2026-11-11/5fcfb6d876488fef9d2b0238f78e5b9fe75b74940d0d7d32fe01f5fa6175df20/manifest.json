@@ -1,0 +1,24 @@
+{
+  "extraction_date": "2026-11-11",
+  "revision": "5fcfb6d876488fef9d2b0238f78e5b9fe75b74940d0d7d32fe01f5fa6175df20",
+  "observed_at": "2026-11-13T07:45:16Z",
+  "source": "git:5ad66fc1055c4b9a77e4496a169c7ec82c328837",
+  "rows": {
+    "prezzo_alle_8.csv": 92744,
+    "anagrafica_impianti_attivi.csv": 23944
+  },
+  "quality": {
+    "prezzo_alle_8.csv": {
+      "repaired": 0,
+      "rejected": 0
+    },
+    "anagrafica_impianti_attivi.csv": {
+      "repaired": 107,
+      "rejected": 3
+    }
+  },
+  "sha256": {
+    "prezzo_alle_8.csv": "a96c707a439666cb4ea512558af50519e29fdc5d9c0b225d927aec5685dc6bec",
+    "anagrafica_impianti_attivi.csv": "17748b366524e1f8822d4729f3bc3e679e0c6e2ca61d43ba59a0feb325fe8eb3"
+  }
+}
