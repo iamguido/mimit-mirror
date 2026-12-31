@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-31T15:43:56Z",
+  "checked_at": "2026-12-31T16:18:51Z",
   "source": "https://www.mimit.gov.it/images/exportCSV/",
-  "previous_extraction": "2026-12-29",
+  "previous_extraction": "2026-12-30",
   "source_extraction": "2026-12-30",
   "rows": {
     "prezzo_alle_8.csv": 92918,
@@ -19,6 +19,6 @@
   },
   "age_days": 1,
   "attempts": 1,
-  "result": "updated",
+  "result": "unchanged",
   "mirror_extraction": "2026-12-30"
 }
