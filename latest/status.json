@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-12-30T18:31:49Z",
+  "checked_at": "2026-12-31T15:43:56Z",
   "source": "https://www.mimit.gov.it/images/exportCSV/",
   "previous_extraction": "2026-12-29",
-  "source_extraction": "2026-12-29",
+  "source_extraction": "2026-12-30",
   "rows": {
-    "prezzo_alle_8.csv": 92806,
-    "anagrafica_impianti_attivi.csv": 24028
+    "prezzo_alle_8.csv": 92918,
+    "anagrafica_impianti_attivi.csv": 24029
   },
   "quality": {
     "prezzo_alle_8.csv": {
@@ -19,6 +19,6 @@
   },
   "age_days": 1,
   "attempts": 1,
-  "result": "unchanged",
-  "mirror_extraction": "2026-12-29"
+  "result": "updated",
+  "mirror_extraction": "2026-12-30"
 }
