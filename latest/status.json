@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T18:52:46Z",
+  "checked_at": "2027-01-01T16:01:08Z",
   "source": "https://www.mimit.gov.it/images/exportCSV/",
   "previous_extraction": "2026-12-30",
   "source_extraction": "2026-12-30",
@@ -17,7 +17,7 @@
       "rejected": 0
     }
   },
-  "age_days": 1,
+  "age_days": 2,
   "attempts": 1,
   "result": "unchanged",
   "mirror_extraction": "2026-12-30"
