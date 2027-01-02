@@ -1,17 +1,17 @@
 {
-  "ultima_estrazione": "2026-12-30",
-  "aggiornato_il": "2026-12-31T15:44:16Z",
+  "ultima_estrazione": "2027-01-01",
+  "aggiornato_il": "2027-01-02T14:48:31Z",
   "files": {
     "prezzo_alle_8": "latest/prezzo_alle_8.csv",
     "anagrafica_impianti_attivi": "latest/anagrafica_impianti_attivi.csv"
   },
   "sha256": {
-    "prezzo_alle_8.csv": "8c6b40419a367624268af232fa5235f81f1f3020bb2c43a07a5da9ba12a63230",
-    "anagrafica_impianti_attivi.csv": "af4eb60f31ee0b0fba1ed876e6f4699b733ab84e2fa909ec334c14a9189a2067"
+    "prezzo_alle_8.csv": "d98ceb6a5a8ce4ea4ab4fc6b18748e730d56ead1ef2d6f24abb73806bb4b29d2",
+    "anagrafica_impianti_attivi.csv": "53a77744eaee7ead816c5b6be3156632fb1680e948d6a3783455cbf155c70548"
   },
   "righe": {
-    "prezzo_alle_8.csv": 92918,
-    "anagrafica_impianti_attivi.csv": 24029
+    "prezzo_alle_8.csv": 92850,
+    "anagrafica_impianti_attivi.csv": 24023
   },
   "quality": {
     "prezzo_alle_8.csv": {
@@ -23,5 +23,5 @@
       "rejected": 0
     }
   },
-  "revision": "8837c08babd8d53433f96932e38f4affd51943f525c6d3119e123b1ac531bc63"
+  "revision": "83cb42d484824c16fbdfa3b73944cf3783ce72073834a11b95d60f8b9ea22149"
 }
